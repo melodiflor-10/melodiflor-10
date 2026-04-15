@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio · Power BI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: rgba(255,255,255,0.07);
+    --accent: #f0c040;
+    --accent2: #e8843a;
+    --text: #f0ede8;
+    --muted: #888;
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,192,64,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block; width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.75rem 1.75rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .hero-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: var(--text);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  /* SECTION */
+  section { padding: 6rem 2.5rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+  }
+
+  /* PROJECTS GRID */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+  }
+  .project-card {
+    background: var(--surface);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .project-card:hover { background: var(--surface2); }
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-card.featured {
+    grid-column: span 2;
+    background: var(--surface2);
+  }
+  .project-card.featured::after { transform: scaleX(1); }
+
+  .card-number {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(240,192,64,0.3);
+    padding: 3px 10px;
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 0.85rem;
+    color: var(--text);
+  }
+  .card-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .card-skills {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .skill-tag {
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+    padding: 3px 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* SKILLS */
+  .skills-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+  }
+  .skill-item {
+    padding: 1.5rem;
+    background: var(--surface);
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 0.75rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .skill-item:hover { background: var(--surface2); color: var(--text); }
+  .skill-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .contact-block h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    max-width: 400px;
+  }
+  .contact-block h2 em { font-style: italic; color: var(--accent); }
+  .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+  .contact-link.primary:hover { background: transparent; color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag  { animation: fadeUp 0.6s ease both; }
+  .hero h1   { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero p    { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-cta  { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats{ animation: fadeUp 0.6s 0.4s ease both; }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+    .project-card.featured { grid-column: span 1; }
+    .hero-stats { gap: 2rem; }
+    .contact-block { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">PBI Portfolio</span>
+  <div class="nav-links">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#skills">Skills</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Power BI · Data Analytics · Business Intelligence</div>
+  <h1>Datos que <em>comunican,</em><br>decisiones que impactan.</h1>
+  <p>Portfolio de proyectos en Power BI: desde modelado dimensional hasta inteligencia artificial aplicada al análisis de datos.</p>
+  <a href="#proyectos" class="hero-cta">Ver proyectos →</a>
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num">5</span>
+      <span class="stat-label">Proyectos</span>
+    </div>
+    <div>
+      <span class="stat-num">3+</span>
+      <span class="stat-label">Años de experiencia</span>
+    </div>
+    <div>
+      <span class="stat-num">2M+</span>
+      <span class="stat-label">Registros gestionados</span>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Proyectos destacados</h2>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <span class="card-number">01</span>
+      <span class="card-tag">Modelado de datos</span>
+      <h3 class="card-title">Diseño de modelo estrella para análisis multidimensional</h3>
+      <p class="card-desc">Arquitectura de un modelo dimensional completo bajo el esquema estrella, con tablas de hechos y dimensiones correctamente relacionadas. El proyecto aborda el proceso de transformación y normalización de datos, garantizando un modelo optimizado para consultas analíticas y reportes eficientes en Power BI.</p>
+      <div class="card-skills">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Power Query</span>
+        <span class="skill-tag">Modelado dimensional</span>
+        <span class="skill-tag">Esquema estrella</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="card-number">02</span>
+      <span class="card-tag">Optimización</span>
+      <h3 class="card-title">Optimización de medidas DAX y análisis de performance</h3>
+      <p class="card-desc">Uso de DAX Studio para auditar, depurar y optimizar medidas complejas. Análisis de tiempos de ejecución de queries y mejora del rendimiento de reportes con alto volumen de datos.</p>
+      <div class="card-skills">
+        <span class="skill-tag">DAX Studio</span>
+        <span class="skill-tag">DAX avanzado</span>
+        <span class="skill-tag">Query optimization</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="card-number">03</span>
+      <span class="card-tag">Dashboard operativo</span>
+      <h3 class="card-title">Dashboard integral de industria aérea</h3>
+      <p class="card-desc">Tablero completo para el análisis operativo del sector aéreo: ocupación de vuelos, puntualidad, rutas y métricas clave de performance. Diseño orientado a la toma de decisiones en tiempo real.</p>
+      <div class="card-skills">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">KPIs operativos</span>
+        <span class="skill-tag">Visualización</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="card-number">04</span>
+      <span class="card-tag">Inteligencia artificial</span>
+      <h3 class="card-title">Integración de IA en reportes de Power BI</h3>
+      <p class="card-desc">Incorporación de funcionalidades de inteligencia artificial nativas de Power BI: narrativas inteligentes, preguntas y respuestas en lenguaje natural, detección de anomalías y análisis predictivo integrado en el dashboard.</p>
+      <div class="card-skills">
+        <span class="skill-tag">Power BI AI</span>
+        <span class="skill-tag">Smart narratives</span>
+        <span class="skill-tag">Anomaly detection</span>
+        <span class="skill-tag">Q&A visual</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="card-number">05</span>
+      <span class="card-tag">Comunicación de datos</span>
+      <h3 class="card-title">Storytelling de datos: narrativa visual con Power BI</h3>
+      <p class="card-desc">Proyecto enfocado en la comunicación efectiva de datos mediante técnicas de storytelling. Diseño de reportes con narrativa visual, jerarquía de información y flujo de lectura guiado para audiencias no técnicas.</p>
+      <div class="card-skills">
+        <span class="skill-tag">Data storytelling</span>
+        <span class="skill-tag">UX de reportes</span>
+        <span class="skill-tag">Diseño visual</span>
+        <span class="skill-tag">Power BI</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Herramientas y tecnologías</h2>
+  </div>
+  <div class="skills-list">
+    <div class="skill-item"><span class="skill-dot"></span>Power BI Desktop</div>
+    <div class="skill-item"><span class="skill-dot"></span>Power BI Service</div>
+    <div class="skill-item"><span class="skill-dot"></span>DAX Studio</div>
+    <div class="skill-item"><span class="skill-dot"></span>DAX avanzado</div>
+    <div class="skill-item"><span class="skill-dot"></span>Power Query (M)</div>
+    <div class="skill-item"><span class="skill-dot"></span>Modelado dimensional</div>
+    <div class="skill-item"><span class="skill-dot"></span>Qlik Sense</div>
+    <div class="skill-item"><span class="skill-dot"></span>SQL</div>
+    <div class="skill-item"><span class="skill-dot"></span>Excel avanzado</div>
+    <div class="skill-item"><span class="skill-dot"></span>Data storytelling</div>
+    <div class="skill-item"><span class="skill-dot"></span>IA aplicada a datos</div>
+    <div class="skill-item"><span class="skill-dot"></span>Análisis financiero</div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Contacto</h2>
+  </div>
+  <div class="contact-block">
+    <h2>¿Hablamos sobre <em>datos?</em></h2>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/tu-perfil" class="contact-link primary" target="_blank">LinkedIn →</a>
+      <a href="https://github.com/tu-usuario" class="contact-link" target="_blank">GitHub</a>
+      <a href="mailto:tu@email.com" class="contact-link">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Portfolio · Power BI & Data Analytics</span>
+  <span>Buenos Aires, Argentina</span>
+</footer>
+
+</body>
+</html>
